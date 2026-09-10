@@ -1,0 +1,61 @@
+DSA Practice Sheet — Section 1: Pseudocode Problems
+====================================================
+
+Problem PC-1: Prime Number Checker
+----------------------------------
+BEGIN
+    INPUT N
+    IF N <= 1 THEN
+        OUTPUT "Not Prime"
+        STOP
+    ENDIF
+
+    isPrime <- TRUE
+    // Test factors only up to sqrt(N)
+    i <- 2
+    WHILE i * i <= N DO
+        IF N MOD i = 0 THEN
+            isPrime <- FALSE
+            BREAK
+        ENDIF
+        i <- i + 1
+    ENDWHILE
+
+    IF isPrime = TRUE THEN
+        OUTPUT "Prime"
+    ELSE
+        OUTPUT "Not Prime"
+    ENDIF
+END
+
+Example 1: N = 61 -> Prime
+Example 2: N = 8  -> Not Prime
+
+
+Problem PC-2: Number Digit Reversal
+-----------------------------------
+BEGIN
+    INPUT N
+    reversed <- 0
+    remaining <- N
+
+    // Handle a possible negative sign
+    IF remaining < 0 THEN
+        remaining <- -remaining
+        sign <- -1
+    ELSE
+        sign <- 1
+    ENDIF
+
+    WHILE remaining > 0 DO
+        lastDigit <- remaining MOD 10
+        reversed <- reversed * 10 + lastDigit
+        remaining <- remaining / 10   // integer division
+    ENDWHILE
+
+    reversed <- reversed * sign
+    OUTPUT reversed
+END
+
+Example 1: N = 1234 -> 4321
+Example 2: N = 806  -> 608

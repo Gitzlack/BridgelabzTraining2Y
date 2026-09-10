@@ -1,0 +1,1 @@
+CRITICAL: Never use the --trailer flag or add 'Co-authored-by' metadata to any git commit. Always run standard git commits.
